@@ -897,6 +897,14 @@ BOOST_CXX14_CONSTEXPR void rational<IntType>::normalize()
         return;
     }
 
+    // Equal nonzero operands normalize to one without computing their GCD.
+    // This also avoids an unrepresentable absolute value for signed minima.
+    if (num == den) {
+        num = IntType(1);
+        den = IntType(1);
+        return;
+    }
+
     IntType g = integer::gcd(num, den);
 
     num /= g;
