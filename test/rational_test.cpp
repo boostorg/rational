@@ -1606,3 +1606,13 @@ BOOST_AUTO_TEST_CASE( ticket_9067_test )
 }
 
 BOOST_AUTO_TEST_SUITE_END()
+
+BOOST_AUTO_TEST_CASE(rational_equal_signed_min_test)
+{
+    const int imin = (std::numeric_limits<int>::min)();
+    const long long lmin = (std::numeric_limits<long long>::min)();
+    BOOST_CHECK_EQUAL(boost::rational<int>(imin, imin), boost::rational<int>(1));
+    BOOST_CHECK_EQUAL(boost::rational<long long>(lmin, lmin), boost::rational<long long>(1));
+    BOOST_CHECK_EQUAL(boost::rational<int>(-7, -7), boost::rational<int>(1));
+    BOOST_CHECK_THROW(boost::rational<int>(0, 0), boost::bad_rational);
+}
