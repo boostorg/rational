@@ -88,6 +88,7 @@
 #include <boost/type_traits/is_class.hpp>
 #include <boost/type_traits/is_same.hpp>
 #include <boost/type_traits/is_array.hpp>
+#include <boost/type_traits/is_function.hpp>
 
 // Control whether depreciated GCD and LCM functions are included (default: yes)
 #ifndef BOOST_CONTROL_RATIONAL_HAS_GCD
@@ -118,7 +119,7 @@ namespace rational_detail{
    struct is_compatible_integer;
 
    template <class FromInt, class ToInt>
-   struct is_compatible_integer<FromInt, ToInt, typename enable_if_c<!is_array<FromInt>::value>::type>
+   struct is_compatible_integer<FromInt, ToInt, typename enable_if_c<!is_array<FromInt>::value && !is_function<FromInt>::value>::type>
    {
       BOOST_STATIC_CONSTANT(bool, value = ((std::numeric_limits<FromInt>::is_specialized && std::numeric_limits<FromInt>::is_integer
          && (std::numeric_limits<FromInt>::digits <= std::numeric_limits<ToInt>::digits)
@@ -130,7 +131,7 @@ namespace rational_detail{
    };
 
    template <class FromInt, class ToInt>
-   struct is_compatible_integer<FromInt, ToInt, typename enable_if_c<is_array<FromInt>::value>::type>
+   struct is_compatible_integer<FromInt, ToInt, typename enable_if_c<is_array<FromInt>::value || is_function<FromInt>::value>::type>
    {
       BOOST_STATIC_CONSTANT(bool, value = false);
    };
@@ -139,7 +140,7 @@ namespace rational_detail{
    struct is_backward_compatible_integer;
 
    template <class FromInt, class ToInt>
-   struct is_backward_compatible_integer<FromInt, ToInt, typename enable_if_c<!is_array<FromInt>::value>::type>
+   struct is_backward_compatible_integer<FromInt, ToInt, typename enable_if_c<!is_array<FromInt>::value && !is_function<FromInt>::value>::type>
    {
       BOOST_STATIC_CONSTANT(bool, value = (std::numeric_limits<FromInt>::is_specialized && std::numeric_limits<FromInt>::is_integer
          && !is_compatible_integer<FromInt, ToInt>::value
@@ -148,7 +149,7 @@ namespace rational_detail{
    };
 
    template <class FromInt, class ToInt>
-   struct is_backward_compatible_integer<FromInt, ToInt, typename enable_if_c<is_array<FromInt>::value>::type>
+   struct is_backward_compatible_integer<FromInt, ToInt, typename enable_if_c<is_array<FromInt>::value || is_function<FromInt>::value>::type>
    {
       BOOST_STATIC_CONSTANT(bool, value = false);
    };

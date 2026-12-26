@@ -28,3 +28,4 @@ boost_test(TYPE compile-fail SOURCES expected_fail_10.cpp)
 boost_test(TYPE compile-fail SOURCES expected_fail_11.cpp)
 
 boost_test(TYPE compile SOURCES expected_compile_12.cpp)
+boost_test(TYPE compile SOURCES expected_compile_13.cpp)
